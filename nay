@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HBD Nayla </title>
+  <style>
+    :root{
+      --bg1:#0f172a; /* dark navy */
+      --bg2:#0f2940; /* softer blue */
+      --accent:#ff6bcb; /* pink */
+      --accent-2:#7ae7ff; /* aqua */
+      --glass: rgba(255,255,255,0.06);
+      --card: rgba(255,255,255,0.04);
+      --text:#f8fafc;
+      --muted: rgba(248,250,252,0.7);
+      --shadow: 0 8px 30px rgba(2,6,23,0.6);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background: radial-gradient(1000px 600px at 10% 10%, rgba(122,231,255,0.06), transparent 10%),
+                  radial-gradient(900px 500px at 90% 90%, rgba(255,107,203,0.06), transparent 12%),
+                  linear-gradient(180deg,var(--bg1), var(--bg2));
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center; /* Konten kartu di tengah vertikal di halaman */
+      justify-content:center;
+      padding:32px;
+    }
+
+    .card{
+      width:100%;
+      max-width:880px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:20px;
+      padding:28px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.04);
+      
+      display: flex; /* Tambahkan flex */
+      flex-direction: column; /* Atur dalam kolom */
+      justify-content: center; /* Pusat konten ke tengah kartu */
+    }
+
+    /* floating hearts */
+    .heart{
+      position:absolute; left:20px; top:-40px; width:34px; height:34px; opacity:0.9; transform:translateY(-80px);
+      animation:floatUp 6s linear infinite;
+      filter:drop-shadow(0 6px 12px rgba(0,0,0,0.35));
+    }
+    .heart:nth-child(1){ left:8%; animation-duration:7s; animation-delay:0s }
+    .heart:nth-child(2){ left:22%; animation-duration:6s; animation-delay:1s }
+    .heart:nth-child(3){ left:36%; animation-duration:8s; animation-delay:0.6s }
+    .heart:nth-child(4){ left:58%; animation-duration:7.5s; animation-delay:0.2s }
+    .heart:nth-child(5){ left:75%; animation-duration:6s; animation-delay:0.8s }
+    .heart:nth-child(6){ left:88%; animation-duration:9s; animation-delay:0.4s }
+
+    @keyframes floatUp{
+      0%{ transform:translateY(120px) scale(0.9); opacity:0 }
+      10%{ opacity:1 }
+      50%{ transform:translateY(-40px) scale(1.05) }
+      100%{ transform:translateY(-240px) scale(0.9); opacity:0 }
+    }
+
+    .header{
+      display:flex; gap:16px; align-items:center;
+    }
+    .badge{
+      width:84px; height:84px; border-radius:18px; background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex; align-items:center; justify-content:center; font-weight:700; font-size:22px; color:#081224;
+      box-shadow:0 10px 30px rgba(122,107,203,0.12), inset 0 -6px 18px rgba(255,255,255,0.08);
+      transform:rotate(-6deg);
+    }
+
+    h1{
+      margin:0; font-size:clamp(18px,3.2vw,32px); line-height:1.05; letter-spacing:0.2px;
+      font-weight:800; text-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    }
+    .sub{ color:var(--muted); font-weight:600; margin-top:6px; font-size:14px }
+
+    /* --- Penambahan CSS untuk Foto (UKURAN AKHIR) --- */
+    .profile-pic-container{
+      margin: 24px auto 30px auto;
+      width: 90%;
+      max-width: 150px; 
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.1);
+      transition: all 0.4s ease;
+      
+      height: 150px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+    }
+    .profile-pic-container:hover{
+      transform: scale(1.02);
+    }
+    .profile-pic-container img{
+      width: 100%;
+      height: 100%; 
+      object-fit: cover; 
+      object-position: top; 
+      display: block;
+    }
+    @media(max-width:880px){
+      .profile-pic-container{ max-width: 125px; height: 125px; margin: 18px auto 24px auto; }
+      .card{ padding:20px }
+    }
+    /* --- Akhir Penambahan CSS untuk Foto --- */
+    
+    .content{ margin-top:18px; display:grid; grid-template-columns:1fr 360px; gap:20px }
+    @media(max-width:880px){ .content{ grid-template-columns:1fr } }
+
+    .textbox{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px; padding:18px; border:1px solid rgba(255,255,255,0.03);
+      backdrop-filter: blur(6px);
+    }
+    p{ margin:10px 0; color:var(--muted); font-size:15px }
+
+    .line{ font-weight:700; color:var(--text); margin:6px 0 }
+
+    /* typewriter for heading small */
+    .typewriter{
+      display:inline-block; overflow:hidden; white-space:nowrap; border-right:3px solid rgba(255,255,255,0.12);
+      animation:typing 3.2s steps(28,end), blink 700ms step-end infinite;
+      font-weight:700; font-size:16px; color:var(--text);
+    }
+    @keyframes typing{ from{ width:0 } to{ width:100% } }
+    @keyframes blink{ 50%{ border-color:transparent } }
+
+    /* right column card */
+    .meta{
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02)); padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,0.03);
+    }
+    .meta h3{ margin:0 0 8px 0; color:var(--accent); font-size:18px }
+    .meta p{ margin:6px 0; color:var(--muted); font-size:14px }
+
+    /* confetti canvas overlay */
+    #confetti{
+      position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none;
+    }
+
+    .btns{ display:flex; gap:10px; margin-top:14px }
+    .btn{ padding:10px 12px; border-radius:10px; background:linear-gradient(90deg,#0b1220, rgba(255,255,255,0.02)); border:1px solid rgba(255,255,255,0.04); color:var(--text); cursor:pointer; font-weight:700 }
+    .btn.heart{ background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#06131a }
+
+    /* sparkle animation */
+    .sparkle{ position:absolute; right:-60px; top:-30px; width:220px; height:220px; pointer-events:none; opacity:0.12; }
+    .sparkle svg{ width:100%; height:100%; animation:spin 14s linear infinite }
+    @keyframes spin{ from{ transform:rotate(0deg) } to{ transform:rotate(360deg) } }
+
+    footer{ margin-top:16px; text-align:right; color:rgba(248,250,252,0.45); font-size:13px }
+
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <canvas id="confetti"></canvas>
+
+    <div class="heart"> 
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s-7.5-4.35-9.2-6.14C.9 12.99 2.04 7.9 6.22 6.3 8.08 5.5 10 6.02 11 7.5c1-1.48 2.92-1.99 4.78-1.2 4.18 1.6 5.32 6.7 3.42 8.56C19.5 16.65 12 21 12 21z" fill="white" opacity="0.95"/></svg>
+    </div>
+    <div class="heart"> 
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s-7.5-4.35-9.2-6.14C.9 12.99 2.04 7.9 6.22 6.3 8.08 5.5 10 6.02 11 7.5c1-1.48 2.92-1.99 4.78-1.2 4.18 1.6 5.32 6.7 3.42 8.56C19.5 16.65 12 21 12 21z" fill="white" opacity="0.95"/></svg>
+    </div>
+    <div class="heart"> 
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s-7.5-4.35-9.2-6.14C.9 12.99 2.04 7.9 6.22 6.3 8.08 5.5 10 6.02 11 7.5c1-1.48 2.92-1.99 4.78-1.2 4.18 1.6 5.32 6.7 3.42 8.56C19.5 16.65 12 21 12 21z" fill="white" opacity="0.95"/></svg>
+    </div>
+    <div class="heart"> 
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s-7.5-4.35-9.2-6.14C.9 12.99 2.04 7.9 6.22 6.3 8.08 5.5 10 6.02 11 7.5c1-1.48 2.92-1.99 4.78-1.2 4.18 1.6 5.32 6.7 3.42 8.56C19.5 16.65 12 21 12 21z" fill="white" opacity="0.95"/></svg>
+    </div>
+    <div class="heart"> 
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s-7.5-4.35-9.2-6.14C.9 12.99 2.04 7.9 6.22 6.3 8.08 5.5 10 6.02 11 7.5c1-1.48 2.92-1.99 4.78-1.2 4.18 1.6 5.32 6.7 3.42 8.56C19.5 16.65 12 21 12 21z" fill="white" opacity="0.95"/></svg>
+    </div>
+    <div class="heart"> 
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s-7.5-4.35-9.2-6.14C.9 12.99 2.04 7.9 6.22 6.3 8.08 5.5 10 6.02 11 7.5c1-1.48 2.92-1.99 4.78-1.2 4.18 1.6 5.32 6.7 3.42 8.56C19.5 16.65 12 21 12 21z" fill="white" opacity="0.95"/></svg>
+    </div>
+
+    <div class="sparkle" aria-hidden>
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff6bcb"/>
+            <stop offset="1" stop-color="#7ae7ff"/>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#g1)" stroke-width="1">
+          <path d="M100 20 L110 60 L140 70 L110 80 L100 120 L90 80 L60 70 L90 60 Z" opacity="0.9"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="header">
+      <div class="badge">NAY</div>
+      <div>
+        <h1><span class="typewriter"> Happy Birthday, Nayla Puspita Sari </span></h1>
+        <div class="sub">Crazy how the world instantly became a better place the moment you were born.</div>
+      </div>
+    </div>
+    
+    <div class="profile-pic-container">
+      <img src="IMG-20251125-WA0001.jpg" alt="Nayla Puspita Sari's Birthday Picture">
+    </div>
+    <div class="content">
+      <div class="textbox" role="article">
+        <div class="line"> <strong>Dari aku:</strong></div>
+        <p>I just want to say� thank you for existing as someone who makes everything feel lighter, warmer, and simply more alive. You carry a softness that is rare in this world.</p>
+
+        <div class="line"> <strong>Ini jujur ya�</strong></div>
+        <p>I don�t know if you realize this, but you�re the type of person whose presence brings instant comfort. Sometimes I think God really took His time when He made you. You are truly special.</p>
+
+        <div class="line"> <strong>Yang pengen aku bilang:</strong></div>
+        <p>I love the way you smile, the way you talk, even the way you stay quiet. You still manage to shift the whole atmosphere. Honestly�you�re a whole vibe no one else can replace.</p>
+
+        <div class="line"> <strong>Harapanku buat kamu:</strong></div>
+        <p>I hope all your wishes come true, your path becomes easier, and you receive happiness far bigger than anything you�ve ever imagined. You deserve every bit of it, Nay.</p>
+
+        <p>And if I can be honest again� I hope this year becomes not only your best year, but also the year where I get to stay somewhere in your story�even if it�s just a tiny chapter. Your presence is one of the best things that has ever crossed my life, and that's not going to change.</p>
+
+        <div class="now-playing" aria-hidden="false" style="margin-top:12px;padding:12px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);">
+          <strong>START PLAYING PLEASE</strong>
+          <div style="margin-top:6px;font-weight:700">�her� � JVKE (official lyric video)</div>
+          <audio controls style="margin-top:10px; width:100%; border-radius:8px;">
+            <source src="JVKE - her (official lyric video).mp3" type="audio/mpeg">
+            Your browser does not support audio playback.
+          </audio>
+        </div>
+          <div style="font-size:13px;color:var(--muted);margin-top:6px">(A little song I thought of when I wrote this � play it while reading.)</div>
+        </div>
+
+        <footer>"� <strong>Muhammad Arif Abdurohman</strong></footer>
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+
+  <script>
+    // Simple confetti implementation
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let W, H, particles = [], raf;
+
+    function resize(){
+      W = canvas.width = document.querySelector('.card').clientWidth;
+      H = canvas.height = document.querySelector('.card').clientHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function rand(min,max){ return Math.random()*(max-min)+min }
+
+    function createParticle(x,y){
+      return {
+        x:x||rand(20,W-20), y:y||rand(10,30),
+        vx:rand(-3,3), vy:rand(-6,-2),
+        size:rand(6,12),
+        rot:rand(0,360), vrot:rand(-6,6),
+        color: ['#ff6bcb','#7ae7ff','#ffd66b','#9bffb8','#cda4ff'][Math.floor(rand(0,5))]
+      }
+    }
+
+    function burst(n,x,y){ for(let i=0;i<n;i++) particles.push(createParticle(x,y)); }
+
+    function update(){
+      ctx.clearRect(0,0,W,H);
+      for(let i=particles.length-1;i>=0;i--){
+        const p = particles[i];
+        p.vy += 0.18; p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+        ctx.save();
+        ctx.translate(p.x,p.y);
+        ctx.rotate(p.rot * Math.PI/180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size*0.6);
+        ctx.restore();
+        if(p.y > H + 40 || p.x < -40 || p.x > W + 40) particles.splice(i,1);
+      }
+      raf = requestAnimationFrame(update);
+    }
+
+    // decorative heart pulse animation on click
+    function heartPulse(){
+      const hearts = document.querySelectorAll('.heart');
+      hearts.forEach((el,i)=>{
+        el.style.transition = 'transform 420ms cubic-bezier(.2,.9,.3,1)';
+        el.style.transform = 'scale(1.35)';
+        setTimeout(()=> el.style.transform = '', 420 + i*30);
+      })
+    }
+
+    // kick off animation loop
+    update();
+
+    // sync cute animations with music
+    const audioEl = document.querySelector('.now-playing audio');
+    let vibeInterval;
+    if(audioEl){
+      audioEl.addEventListener('play', ()=>{
+        heartPulse();
+        burst(18, W/2, 50);
+        if(vibeInterval) clearInterval(vibeInterval);
+        vibeInterval = setInterval(()=>{
+          heartPulse();
+        }, 3800);
+      });
+      const stopVibe = ()=>{
+        if(vibeInterval){
+          clearInterval(vibeInterval);
+          vibeInterval = null;
+        }
+      };
+      audioEl.addEventListener('pause', stopVibe);
+      audioEl.addEventListener('ended', stopVibe);
+    }
+
+    // small accessibility improvement: reduce motion respect
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if(mq.matches){
+      cancelAnimationFrame(raf);
+      // hide confetti canvas
+      canvas.style.display = 'none';
+      document.querySelectorAll('.heart').forEach(h => h.style.animation = 'none');
+    }
+  </script>
+</body>
+</html>
